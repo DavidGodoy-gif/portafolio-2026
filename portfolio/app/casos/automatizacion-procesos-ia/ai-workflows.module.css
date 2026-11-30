@@ -1,0 +1,15 @@
+.case { min-width:0; }
+.case :global(.case-problem) { white-space:pre-line; }
+.case :global([data-mermaid-diagram]) { max-width:100%; }
+.case :global([data-mermaid-diagram] svg) { max-height:none; }
+@media(min-width:1200px){
+ .case :global([data-mermaid-diagram]) { max-width:520px; margin:24px auto; padding:18px; }
+}
+@media(max-width:600px){
+ .case :global(.portable-table-scroll table) { display:block; min-width:0!important; width:100%; }
+ .case :global(.portable-table-scroll thead) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .case :global(.portable-table-scroll tbody),.case :global(.portable-table-scroll tr) { display:block; width:100%; }
+ .case :global(.portable-table-scroll tr) { border-bottom:1px solid #315360; }
+ .case :global(.portable-table-scroll td) { display:block; width:100%; border:0; padding:12px; }
+ .case :global(.portable-table-scroll td)::before { content:attr(data-label); display:block; margin-bottom:5px; color:#59D8F5; font-size:13px; line-height:1.4; }
+}
