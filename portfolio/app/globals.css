@@ -685,6 +685,19 @@ body:has(.case-article) { background:radial-gradient(ellipse 40% 650px at 100% 1
 .case-problem { color:#b4ccdd; font-size:17px; line-height:1.65; max-width:900px; white-space:pre-line; margin-top:24px; }
 .case-cover { margin:32px 0 48px; border:1px solid #264957; border-radius:12px; overflow:hidden; background:#0a2531; }
 .case-cover img { width:100%; height:auto; max-height:620px; object-fit:contain; }
+.case-hero { display:contents; }
+/* Desktop cover layout follows the two equal columns in the Figma reference. */
+@media(min-width:768px) {
+ .portfolio-home .home-project .project-photo { object-fit:cover; }
+ .portfolio-home .home-project .project-media { overflow:hidden; }
+ .case-hero-with-image { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; min-height:368px; margin:32px 0 48px; overflow:hidden; border-radius:16px; background:#18181b; }
+ .case-hero-with-image .case-article-header { display:flex; flex-direction:column; justify-content:center; gap:16px; min-width:0; margin:0; padding:24px 0 24px 24px; }
+ .case-hero-with-image h1 { font-size:36px; line-height:1.2; letter-spacing:0; }
+ .case-hero-with-image .case-deck,.case-hero-with-image .case-problem { margin:0; font-size:14px; line-height:1.5; }
+ .case-hero-with-image .case-cover { position:relative; min-width:0; min-height:368px; margin:0; border:0; border-radius:0; background:transparent; }
+ .case-hero-with-image .case-cover > [data-media-reveal] { position:absolute; inset:0; }
+ .case-hero-with-image .case-cover img { width:100%; height:100%; max-height:none; object-fit:cover; }
+}
 .case-reading-layout { display:grid; grid-template-columns:210px minmax(0,1fr); gap:44px; align-items:start; }
 .case-reading-layout.without-index { grid-template-columns:minmax(0,1fr); max-width:940px; margin:auto; }
 .case-document,.case-prose { min-width:0; }

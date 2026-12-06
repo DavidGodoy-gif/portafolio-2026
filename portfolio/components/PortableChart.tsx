@@ -2,7 +2,9 @@
 
 import MetricsChart from "@/components/MetricsChart";
 
-export default function PortableChart({ value }: any) {
+type ChartBlock = {title?: string; metrics?: {label: string; value: number}[]};
+
+export default function PortableChart({ value }: {value: ChartBlock}) {
   if (!value?.metrics?.length) return null;
 
   return (
@@ -10,7 +12,7 @@ export default function PortableChart({ value }: any) {
       {value.title && (
         <h3 className="m-0 mb-3 text-center text-base font-semibold text-[#d00084]">{value.title}</h3>
       )}
-      <MetricsChart data={value.metrics} />
+      <MetricsChart data={value.metrics} percentage={value.title?.includes('(%)')} />
     </section>
   );
 }
