@@ -1,4 +1,5 @@
 import "./globals.css";
+import './portfolio-refresh.css';
 import { Footer } from "@/components/Footer";
 import { HeaderNav } from "@/components/HeaderNav";
 import localFont from "next/font/local";

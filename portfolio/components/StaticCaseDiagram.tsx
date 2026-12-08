@@ -9,8 +9,8 @@ const typography='font-family:Arial,sans-serif!important;font-size:16px!importan
 function initialize(){
  if(initialized)return;
  mermaid.initialize({startOnLoad:false,securityLevel:'strict',suppressErrorRendering:true,theme:'base',htmlLabels:false,
-  themeVariables:{background:'#071B26',primaryColor:'#12394A',primaryTextColor:'#F5F8FC',primaryBorderColor:'#59D8F5',lineColor:'#59D8F5',secondaryColor:'#12394A',tertiaryColor:'#12394A',edgeLabelBackground:'#071B26',fontFamily:'Arial, sans-serif',fontSize:'16px'},
-  themeCSS:`text,tspan,.label,.nodeLabel,.edgeLabel,foreignObject div,foreignObject span,foreignObject p{${typography}} .node rect,.node polygon,.node circle{fill:#12394A;stroke:#59D8F5;} .label text,text,tspan{fill:#F5F8FC!important;} .edgeLabel rect{fill:#071B26!important;opacity:1!important;} .flowchart-link{stroke:#59D8F5;} marker path{fill:#59D8F5!important;stroke:#59D8F5!important;}`,
+  themeVariables:{background:'#18181b',primaryColor:'#18181b',primaryTextColor:'#f9fafb',primaryBorderColor:'#ff8bd3',lineColor:'#009bdb',secondaryColor:'#18181b',tertiaryColor:'#18181b',edgeLabelBackground:'#18181b',fontFamily:'Arial, sans-serif',fontSize:'16px'},
+  themeCSS:`text,tspan,.label,.nodeLabel,.edgeLabel,foreignObject div,foreignObject span,foreignObject p{${typography}} .node rect,.node polygon,.node circle{fill:#18181b!important;stroke:#ff8bd3!important;} .node rect{rx:14px;ry:14px;} .label text,text,tspan{fill:#f9fafb!important;} .edgeLabel rect{fill:#18181b!important;opacity:1!important;} .flowchart-link{stroke:#009bdb;} marker path{fill:#009bdb!important;stroke:#009bdb!important;}`,
   flowchart:{htmlLabels:false,nodeSpacing:12,rankSpacing:36,padding:10,useMaxWidth:true},
  });initialized=true;
 }

@@ -10,6 +10,13 @@ type SanityFileFieldRule = {
 /** Mismos bloques que el campo `process` de UX Case — compartido con Sobre mí. */
 export default [
   {
+    name:'imageGalleryBlock', title:'Galería de prototipos / imágenes relacionadas', type:'object',
+    fields:[
+      {name:'title',title:'Título de la galería',type:'string'},
+      {name:'images',title:'Imágenes (arrastra para ordenar)',type:'array',of:[{type:'image',options:{hotspot:true},fields:[{name:'alt',title:'Texto alternativo',type:'string'},{name:'caption',title:'Versión y decisión de diseño',type:'string'}]}]},
+    ],preview:{select:{title:'title'},prepare:({title}:{title?:string})=>({title:title||'Galería de imágenes'})},
+  },
+  {
     type: "block",
   },
   {

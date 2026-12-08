@@ -46,9 +46,9 @@ function initMermaid() {
     themeVariables: {
       background: "#18181b",
       primaryColor: "#18181b",
-      primaryTextColor: "#00aeef",
-      primaryBorderColor: "#d00084",
-      lineColor: "#6b5bd2",
+      primaryTextColor: "#f9fafb",
+      primaryBorderColor: "#ff8bd3",
+      lineColor: "#009bdb",
       secondaryColor: "#302856",
       tertiaryColor: "#321339",
       fontSize: "16px",

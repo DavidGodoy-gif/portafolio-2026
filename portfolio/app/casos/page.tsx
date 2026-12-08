@@ -16,7 +16,7 @@ type CaseSummary = {
 async function getCasos() {
   const {reader}=await getContentContext();
   return (reader || client).fetch<CaseSummary[]>(`
-    *[_type == "case" && defined(slug.current)]
+    *[_type == "case" && defined(slug.current) && slug.current != "automatizacion-procesos-ia"]
     | order(coalesce(order, 2147483647) asc, slug.current asc, _id asc) {
       _id,
       title,
@@ -31,7 +31,7 @@ export default async function Casos() {
   const casos = await getCasos();
 
   return (
-    <main className="portfolio-home work-catalog">
+    <main className="portfolio-home portfolio-home-redesign work-catalog">
       <h1 className="sr-only">Todos los trabajos</h1>
 
       <div className="home-projects">

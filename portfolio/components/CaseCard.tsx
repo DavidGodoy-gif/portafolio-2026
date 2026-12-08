@@ -25,14 +25,14 @@ export default function CaseCard({
   const alt = thumbnail?.alt || title;
 
   if (presentation === 'home') return (
-    <Link href={`/casos/${slug}`} className="home-project work-project">
-      {imageUrl && <div className="project-media"><Image src={imageUrl} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="project-photo" /></div>}
+    <article className="home-project work-project">
+      <Link href={`/casos/${slug}`} className="project-media" aria-label={`Ver caso: ${title}`}>{imageUrl && <Image src={imageUrl} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="project-photo" />}</Link>
       <div className="project-copy">
         <h2>{title}</h2>
-        {excerpt && <p className="project-summary">{excerpt}</p>}
-        <span className="work-project-link">Ver caso <span aria-hidden="true">→</span></span>
+        {excerpt && <p className="project-description">{excerpt}</p>}
+        <div className="project-card-footer"><Link href={`/casos/${slug}`} className="outline-button">Ver caso <span aria-hidden="true">→</span></Link></div>
       </div>
-    </Link>
+    </article>
   );
 
   return (

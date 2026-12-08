@@ -15,6 +15,7 @@ import PortableEmbed from "@/components/PortableEmbed";
 import PortableCode from "@/components/PortableCode";
 import CaseDemo from "@/components/CaseDemo";
 import PortablePdf from "@/components/PortablePdf";
+import CaseGallery from './CaseGallery';
 
 const styles = {
   h2: {
@@ -60,6 +61,7 @@ const components = {
     codeBlock: PortableCode,
     pdfBlock: PortablePdf,
     demoBlock: CaseDemo,
+    imageGalleryBlock: CaseGallery,
   },
 };
 
@@ -71,6 +73,7 @@ const MEDIA_TYPES = new Set([
   "codeBlock",
   "pdfBlock",
   "demoBlock",
+  "imageGalleryBlock",
 ]);
 
 type PortableBlock = {
@@ -138,7 +141,7 @@ const articleComponents: PortableTextComponents = {
 export default function CasePortableContent({ value, layout = 'cards' }: { value: unknown[]; layout?: 'cards'|'article' }) {
   if (!Array.isArray(value) || value.length === 0) return null;
 
-  if (layout === 'article') return <div className="case-prose"><PortableText value={caseBlocks(value)} components={articleComponents} /></div>;
+  if (layout === 'article') return <div className="case-prose">{groupContent(caseBlocks(value)).map((group,i)=>group.kind==='text'?<div className="case-text-panel" key={group.blocks[0]?._key||i}><PortableText value={group.blocks} components={articleComponents}/></div>:<PortableText key={group.blocks[0]?._key||i} value={group.blocks} components={articleComponents}/>)}</div>;
 
   const blocks = value.filter(
     (block): block is PortableBlock =>

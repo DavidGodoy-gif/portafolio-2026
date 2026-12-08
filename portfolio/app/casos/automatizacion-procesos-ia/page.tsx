@@ -1,9 +1,7 @@
-import type {Metadata} from 'next';
-import CasePage from '../[slug]/page';
-import AIWorkflowReadability from './AIWorkflowReadability';
+import {redirect} from 'next/navigation';
 
 export const dynamic='force-dynamic';
-export const metadata:Metadata={
+export const metadata={
  title:'Automatización de procesos con IA | Product Design y UX Engineering',
  description:'Aplicación de inteligencia artificial generativa en procesos de diseño, revisión de código, Design Systems, gestión de contenidos y validación técnica, con supervisión profesional.',
  keywords:['Product Designer','UX Engineer','AI-assisted Design','DesignOps','inteligencia artificial','automatización','Design Systems','Claude','frontend','ContentOps','QA'],
@@ -11,6 +9,4 @@ export const metadata:Metadata={
 };
 
 // Reuse the current case template without changing its global behavior.
-export default function AIWorkflowsCase(){
- return <AIWorkflowReadability><CasePage params={Promise.resolve({slug:'automatizacion-procesos-ia'})}/></AIWorkflowReadability>;
-}
+export default function AIWorkflowsCase(){redirect('/automatizaciones');}
