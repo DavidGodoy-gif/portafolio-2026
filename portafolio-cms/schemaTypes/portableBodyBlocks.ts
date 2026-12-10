@@ -52,6 +52,13 @@ export default [
     title: "Bloque de gráfico",
     type: "object",
     fields: [
+      {name:'display',title:'Presentación',type:'string',options:{list:[{title:'Barras',value:'bars'},{title:'Anillos por observación',value:'rings'},{title:'Barras comparativas',value:'comparison'}]}},
+      {name:'total',title:'Total de participantes por anillo',type:'number',description:'Cada valor representa un conteo de participantes sobre este total, no un porcentaje.',hidden:({parent}:{parent?:{display?:string}})=>parent?.display!=='rings'},
+      {name:'caption',title:'Nota de lectura y fuente',type:'text',rows:3},
+      {name:'maximum',title:'Máximo del eje comparativo',type:'number'},
+      {name:'suffix',title:'Sufijo de valores (por ejemplo %)',type:'string'},
+      {name:'firstLabel',title:'Nombre de la primera serie',type:'string'},
+      {name:'secondLabel',title:'Nombre de la segunda serie',type:'string'},
       {
         name: "title",
         title: "Título del gráfico",
@@ -65,6 +72,7 @@ export default [
           {
             type: "object",
             fields: [
+              {name:"comparisonValue",title:"Valor de la segunda serie",type:"number"},
               {
                 name: "label",
                 title: "Etiqueta",

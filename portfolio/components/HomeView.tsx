@@ -1,3 +1,4 @@
+import HomeAnimatedName from './HomeAnimatedName'
 import {hasImageAsset} from '@/lib/sanity-image'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -13,7 +14,7 @@ export default function HomeView({content: c, preview}: {content: HomeContent; p
   return <main className="portfolio-home portfolio-home-redesign">
     {preview && <aside className="home-preview" role="status">{preview}</aside>}
     <section className="home-hero" aria-labelledby="hero-title">
-      <p className="hero-name">{identity[0]}</p><p className="hero-identity">{identity.slice(1).join(' · ')}</p>
+      <HomeAnimatedName name={identity[0]}/><p className="hero-identity">{identity.slice(1).join(' · ')}</p>
       <h1 id="hero-title">{c.headline} <span>{c.headlineAccent}</span></h1>
       {c.description && <p className="hero-description">{c.description}</p>}
       <div className="home-actions"><a className="home-button" href="#trabajo">{c.primaryLabel} <span aria-hidden>↗</span></a><Link href="/sobre-mi">{c.aboutLabel} <span aria-hidden>→</span></Link></div>
