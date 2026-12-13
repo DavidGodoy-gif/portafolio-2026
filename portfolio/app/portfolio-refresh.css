@@ -76,8 +76,8 @@ body:has(.portfolio-home-redesign),body:has(.case-article),body:has(.automations
 .automations-page h1{font-family:var(--font-inter),sans-serif;font-size:36px;line-height:1.2;font-weight:700;margin:0 0 40px}
 .automation-preview{font-size:13px;margin-bottom:20px}
 .automation-tabs{display:flex;gap:17px;overflow-x:auto;padding:0 2px 12px;scroll-snap-type:x proximity;margin-bottom:28px;scrollbar-width:thin}
-.automation-tabs a{flex:0 0 164px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:130px;padding:24px;background:#18181b;border:1px solid #374151;border-radius:16px;font-size:14px;font-weight:700;line-height:1.35;text-align:center;color:#f9fafb;text-decoration:none;scroll-snap-align:start}
-.automation-tabs a[aria-current]{border-color:#009bdb;box-shadow:inset 0 -3px #009bdb}
+.automation-tabs a{flex:0 0 164px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:130px;padding:24px;background:#18181b;border:1px solid #374151;border-radius:16px;font-size:14px;font-weight:700;line-height:1.35;text-align:center;color:#f9fafb;text-decoration:none;scroll-snap-align:center}
+.automation-tabs a[aria-current]{border:1px solid #ba007c;box-shadow:none}
 .automation-tab-symbol{font-size:30px;line-height:1;color:#ff8bd3}
 .automation-tab-symbol.reference{color:#9585ff}.automation-tab-symbol.inventory{color:#009bdb}
 .automation-case{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -213,7 +213,7 @@ body:has(.portfolio-home-redesign),body:has(.case-article),body:has(.automations
 .automation-navigation.is-compact .automation-tabs{gap:10px}
 .automation-navigation.is-compact .automation-tabs a{flex:0 0 252px;min-height:72px;padding:10px 16px;flex-direction:row;justify-content:flex-start;gap:18px;border-radius:28px;text-align:left;font-size:20px;font-weight:400;line-height:1.25}
 .automation-navigation.is-compact .automation-tabs a svg{flex-shrink:0;width:28px;height:28px}
-.automation-navigation.is-compact .automation-tabs a[aria-current]{box-shadow:inset 0 -2px #009bdb}
+.automation-navigation.is-compact .automation-tabs a[aria-current]{border:1px solid #ba007c;box-shadow:none}
 @media(max-width:767px){.automation-navigation.is-compact{padding-block:0}.automation-navigation.is-compact .automation-tabs a{flex-basis:220px;min-height:64px;font-size:18px;gap:14px}}
 
 .automation-navigation.is-compact .automation-tabs a{flex:0 0 auto;min-height:0;padding:5px 10px;gap:8px;font-size:14px;line-height:1.25}
